@@ -1,0 +1,11 @@
+*.img
+*.fex
+*.zip
+*.apk
+*.odex
+*.bmp
+*.ko
+source/
+extracted_readonly/
+snapshots/
+work/
