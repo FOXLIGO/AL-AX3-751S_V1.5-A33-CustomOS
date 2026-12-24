@@ -7,9 +7,13 @@ Ultra-lean, fast-booting, offline-first **Android 5.1.1 Custom OS** + custom **F
 
 ## Screenshots
 
-| Clean Home Screen (`[Back] [Home] [Recents]`, 100% Transparent Bars) | Blurred Wallpaper App Drawer | Built-in 10-Wallpaper Picker |
-| :---: | :---: | :---: |
-| ![FOXY OS Home](docs/screenshots/navbar_fixed_live.png) | ![App Drawer](docs/screenshots/drawer_v103.png) | ![Wallpaper Picker](docs/screenshots/wallpaper_picker_v104.png) |
+| Home Screen (`[Back] [Home] [Recents]`, Transparent Bars) | Blurred Wallpaper App Drawer |
+| :---: | :---: |
+| ![FOXY OS Home](docs/screenshots/01_home.png) | ![App Drawer](docs/screenshots/02_app_drawer.png) |
+| **Built-in 10-Wallpaper Picker (`SET_WALLPAPER`)** | **Thermal Control v1.0.0 (Live V5.1 Telemetry)** |
+| ![Wallpaper Picker](docs/screenshots/03_wallpaper_picker.png) | ![Thermal Control](docs/screenshots/04_thermal_control.png) |
+| **About Tablet (`FOXY Tab A33` / `FoxyKernel@FOXY-OS`)** | **Clean Offline Settings** |
+| ![About Tablet](docs/screenshots/05_about_tablet.png) | ![Settings](docs/screenshots/06_settings.png) |
 
 ## Hardware Profile
 - **Board:** ALONG `AL-AX3-751S_V1.5` (Allwinner A33, Quad-Core Cortex-A7, Mali-400 MP2)
