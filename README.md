@@ -16,7 +16,7 @@ Ultra-lean offline Custom OS ROM, patches, and firmware tooling for the generic 
 2. **`boot_custom_v3.fex`** — Verified custom **`Linux 3.4.39` (`arm-eabi-4.8`)** boot image (`14,141,440` bytes, SHA-256: `9cc7c02be9a550d147cd62d616a06aa3004a3dd8ffee4eb53d1f20f5851b86b6`)
 
 > **Full Kernel Source, Build Guide & Patches:**
-> https://github.com/slayergaming47786-cyber/AL-AX3-751S_V1.5-kernel-3.4.39
+> https://github.com/FOXLIGO/AL-AX3-751S_V1.5-kernel-3.4.39
 
 ---
 
