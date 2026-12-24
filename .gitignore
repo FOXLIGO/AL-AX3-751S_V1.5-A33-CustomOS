@@ -9,3 +9,7 @@ source/
 extracted_readonly/
 snapshots/
 work/
+
+*.jks
+keystore/
+

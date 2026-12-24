@@ -1,59 +1,49 @@
-# AL-AX3-751S_V1.5 — Allwinner A33 Offline Custom OS
+# FOXY OS v1.0.1 — Allwinner A33 (`AL-AX3-751S_V1.5`)
 
-Ultra-lean offline Custom OS ROM, patches, and firmware tooling for the generic 7-inch Allwinner A33 tablet:
-- **Motherboard / PCB:** ALONG `AL-AX3-751S_V1.5` (`2015.05.04`)
-- **SoC:** Allwinner A33 (`sun8i`, Quad-Core Cortex-A7, ARMv7, Mali-400 MP2)
-- **RAM:** 512 MB DDR3L (`H5TC4G63CFR-PBA`) + **256 MB ZRAM**
-- **Storage:** 8 GB Raw NAND (`SDTNRGAMA-008G`, TSOP-48)
-- **Display / Touch:** `1024×600` (120 dpi) / Silead `GSL1680` (`gsl1680_k70`)
-- **Wi-Fi IC:** Espressif `ESP8089` (disabled in offline profile)
-- **Base OS:** `astar_y3-eng 5.1.1 LMY47V 20160628 test-keys` (`U1.img`)
+Ultra-lean, fast-booting, offline-first **Android 5.1.1 Custom OS** + custom **FoxyKernel V5.1 (`Linux 3.4.39`)** built for the generic 7-inch Allwinner A33 tablet (`AL-AX3-751S_V1.5`).
 
----
+> **Download Final Golden Firmware (`v1.0.1`):**
+> https://github.com/FOXLIGO/AL-AX3-751S_V1.5-A33-CustomOS/releases/tag/v1.0.1
 
-## Downloads (GitHub Release `v0.9-debug`)
-1. **`A33-CustomOS-DEBUG.img.zip`** — PhoenixSuit-flashable `IMAGEWTY` v0x0300 image (`478.70 MB` unzipped; `/system = 1.0 GB`, `/data = 5.5 GB`)
-2. **`boot_custom_v3.fex`** — Verified custom **`Linux 3.4.39` (`arm-eabi-4.8`)** boot image (`14,141,440` bytes, SHA-256: `9cc7c02be9a550d147cd62d616a06aa3004a3dd8ffee4eb53d1f20f5851b86b6`)
+## Screenshots
 
-> **Full Kernel Source, Build Guide & Patches:**
-> https://github.com/FOXLIGO/AL-AX3-751S_V1.5-kernel-3.4.39
+| Clean Home Screen (`[Back] [Home] [Recents]`, 100% Transparent Bars) | Blurred Wallpaper App Drawer | Built-in 10-Wallpaper Picker |
+| :---: | :---: | :---: |
+| ![FOXY OS Home](docs/screenshots/navbar_fixed_live.png) | ![App Drawer](docs/screenshots/drawer_v103.png) | ![Wallpaper Picker](docs/screenshots/wallpaper_picker_v104.png) |
 
----
+## Hardware Profile
+- **Board:** ALONG `AL-AX3-751S_V1.5` (Allwinner A33, Quad-Core Cortex-A7, Mali-400 MP2)
+- **RAM:** 512 MB DDR3L (locked `456 MHz` + `256 MB` LZO ZRAM)
+- **Storage:** 8 GB Raw NAND (`system=1.0 GB`, `cache=256 MB`, **`UDISK /data = 5.5 GB` (`5.3 GB` free)**)
+- **Display / Touch:** `1024×600` @ 120 dpi (`gslX680` / `gsl1680_k70`)
+- **PMIC:** X-Powers `AXP223` (`900 mA` runtime charging)
 
-## What Is Modified & Verified
-- **Partition Resize:** `/system` resized `2.0 GB → 1.0 GB` (`448.8 MB` used, `559.1 MB` free), giving **`+1.0 GB` extra space to `/data` (`4.5 GB → 5.5 GB`)**.
-- **First-Boot Speed Fix (`A33-patch-v9`):** Removed slow `dd 256MB /cache/swapfile` from `/system/bin/preinstall.sh` (filled the 252 MB `/cache` partition on first boot).
-- **Custom Kernel v3 (Live on `/dev/block/nandc`):**
-  - Compiled from `allwinner-zh/linux-3.4-sunxi` with official Android 5.1.1 `arm-eabi-4.8`
-  - Default I/O scheduler: **`[noop]`** (best for Raw NAND)
-  - **`256 MB` ZRAM** + **`vm.swappiness=80`**
-  - Live **`/proc/config.gz`** enabled
-  - All 8 hardware modules working (`gslX680`, `mc32x0`, `sw_device`, `sunxi_schw`, `mali`, `lcd`, `disp`, `nand`)
-  - Boots cleanly in **~42 seconds**
-- **Debloat & Custom Branding:**
-  - `A33-patch-v3`: Removed `DownloadProviderUi`, `CertInstaller`, `KeyChain` (4 core apps left in `/system/app/`)
-  - `A33-patch-v4`: Removed 7 unused hardware permission XMLs (camera, location, Wi-Fi, SIP)
-  - `A33-patch-v5`: Custom `bootlogo.bmp` (`1024×-600×32-bit` top-down) + Fox `bootanimation.zip` (`68 KB`, `ZIP_STORED`)
-  - `A33-patch-v6`: Removed 6 unused audio files
-  - `A33-patch-v7`: Custom `Home_foxy.apk` (`26.3 MB → 8.2 MB`, 9 FOXY `1024×600` wallpapers)
-  - `A33-patch-v8`: Home button fix (`device_provisioned=1`, `user_setup_complete=1`, `haptic_feedback_enabled=0`)
+## FoxyKernel V5.1 Specs (`Linux 3.4.39`)
+- **Banner:** `Linux version 3.4.39 (FoxyKernel@FOXY-OS) (gcc version 4.8 (GCC) ) #6 SMP PREEMPT`
+- **Clocks:** **`1344 MHz` CPU** (`0666` `scaling_governor`) / **`408 MHz` GPU** / **`456 MHz` RAM locked**
+- **Thermal:** Writable `trip_point_0_temp = 88°C` & `trip_point_1_temp = 96°C` (`110°C` critical permanently read-only `0444`)
+- **Power & VM:** `900 mA` AXP223 screen-ON charge (`chgintmicrocur=900000`, `vholden=1`), **SELinux Permissive**, `256 MB` ZRAM (`swappiness=80`), `[noop]` I/O scheduler (`read_ahead_kb=256`, `add_random=0`), LMK `minfree="4096,6144,8192,12288,16384,20480"`
+- **First-Boot Timing:** ~`30 s` (stock 20–25 min `/cache/swapfile` stall eliminated!)
 
----
+## Built-in Apps & UI
+- **FOXY Launcher `v1.0.4`** — Sole default `HOME` (no picker popup!), 100% transparent edge-to-edge bars, blurred wallpaper App Drawer, built-in 10-wallpaper picker (~10 MB PSS)
+- **Thermal Control `v1.0.0`** (`com.a33.thermalcontrol`) — Live CPU/GPU/RAM/Thermal preset & slider control (~10 MB PSS)
+- **FoxyBillingStub** (`com.android.vending`, `8.4 KB`) — Offline Play-Billing stub so games like Smash Hit (`IabHelper`) launch cleanly without NPE crashes
+- **Clean Navbar:** Platform-signed `SystemUI_foxy.apk` removing `[Vol-]` & `[Vol+]` — ONLY `[Back] [Home] [Recents]` centered!
+- **Smart First-Boot Defaults** (`ramdisk/a33_roomage.sh`): `0.5x` animations, Stay Awake on AC/USB (`stay_on_while_plugged_in=3`), Unknown Sources ON, Lockscreen None, auto-provisioned Home button (`device_provisioned=1`, `user_setup_complete=1`)
+- **2026 Branding & Fixes:** `FOXY OS v1.0.1`, `FOXY Tab A33 / FOXLIGO`, `ro.sw.embeded.telephony=true` (`About Tablet` crash fixed!), `/system/bin/sayeye` deleted (prevents `1200 MHz` resets), custom Fox boot logo & boot animation
 
-## Flashing Instructions (PhoenixSuit on Windows)
-1. Unzip `A33-CustomOS-DEBUG.img.zip` → `A33-CustomOS-DEBUG.img`.
-2. Open **PhoenixSuit** → **Firmware** → select `A33-CustomOS-DEBUG.img`.
-3. Power off tablet (hold Power 10–15s) → enter **FEL mode** (hold Volume + plug USB + press Power 5–6×).
-   - If PhoenixSuit doesn't detect `USB\VID_1F3A&PID_EFE8`, install `Drivers\AW_Driver\InstallUSBDrv.exe` as Administrator.
-4. Click **Yes → Yes** when prompted to format.
-5. **Important after flash (`next work 0x8`):** Unplug USB cable → hold Power 10–15s → press Power normally. Boots to home screen in **~1.5 min**.
-6. *(Optional)* Flash **`boot_custom_v3.fex`** via ADB root to upgrade to the custom `Linux 3.4.39` (`[noop]`, `256 MB ZRAM`, `/proc/config.gz`) kernel (always back up `/dev/block/nandc` and verify read-back SHA-256 before rebooting!).
+## Flashing Guide (PhoenixSuit V1.19)
+1. Download **`FOXY-OS-FINAL-v1.0.1.zip`** from the [v1.0.1 Release](https://github.com/FOXLIGO/AL-AX3-751S_V1.5-A33-CustomOS/releases/tag/v1.0.1) and verify SHA-256:
+   - **`.zip` (`244,440,147` B / `233.12 MB`):** `2a266bf216c83bedc085f23e376d6111d576dafe8209b72fd967de2414681e68`
+2. Extract **`FOXY-OS-FINAL-v1.0.1.img`** and verify SHA-256:
+   - **`.img` (`498,368,512` B / `475.28 MB`):** `bf78f88f4ef26e17d0e7a4430807ed83be6ad218a9fdfa4a68bb62e3e6ed79f9`
+3. Open **PhoenixSuit V1.19** → **Firmware** → **Image** → select `FOXY-OS-FINAL-v1.0.1.img`.
+4. Put tablet in FEL mode (hold `Vol-` / `Vol+` while plugging USB).
+5. Flash to **100%**, then **unplug USB → hold Power 10–15s → press Power once** to boot!
 
----
-
-## Known Notes (Debug Build `v0.9-debug`)
-- `a33_postboot.sh` lacked `seclabel u:r:su:s0` in `v0.9-debug` (already staged in `tools/build_debug_img.py` for upcoming `FINAL.img`). After first boot on `v0.9-debug`, run:
-  ```bash
-  adb shell "settings put global device_provisioned 1; settings put secure user_setup_complete 1; settings put system haptic_feedback_enabled 0"
-  ```
-- Physical `gsl1680_k70` digitizer firmware reports `0..800 × 0..480` internally (measured `Raw X: 10..789`, `Raw Y: 12..470`, ~98% glass responsive).
+## Related FOXLIGO Repositories
+- **FoxyKernel V5.1 Kit:** https://github.com/FOXLIGO/AL-AX3-751S_V1.5-kernel-3.4.39
+- **Linux 3.4 Source Fork:** https://github.com/FOXLIGO/linux-3.4-sunxi
+- **FOXY OS Launcher (`v1.0.4`):** https://github.com/FOXLIGO/FOXY-OS-Launcher
+- **A33 Thermal Control (`v1.0.0`):** https://github.com/FOXLIGO/A33-Thermal-Control

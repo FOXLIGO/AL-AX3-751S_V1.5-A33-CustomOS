@@ -102,3 +102,10 @@ Keep ONLY these core apps (plus our Custom OS Launcher replacing `Home` when rea
   - `realthunder/a33_linux` → only 54–83% stock `.ko` CRC match
   - 32-bit `i686` toolchains on WSL 1 (cannot execute)
   - No LZ4 ZRAM / `HID_GENERIC` on Linux 3.4
+
+## Permanent Custom OS / `FINAL.img` Requirements (V5 Verified)
+- **`/system/build.prop`:** Always include `ro.sw.embeded.telephony=true` (exact Allwinner spelling `"embeded"` — fixes `About Tablet` / `DeviceInfoSettings.onCreate:140` double-remove `NullPointerException` on `baseband_version`).
+- **`/system/bin/sayeye`:** Always delete `/system/bin/sayeye` (Allwinner scene daemon repeatedly overwrites `roomage` back to `1200000` on mode changes and screen off/on).
+- **Boot Ramdisk (`/sbin/a33_roomage.sh`):** Always auto-provision on `sys.boot_completed=1` so every fresh flash / factory reset has a working Home button with no Setup Wizard:
+  - `settings put global device_provisioned 1`
+  - `settings put secure user_setup_complete 1`
