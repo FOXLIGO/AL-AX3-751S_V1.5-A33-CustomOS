@@ -1,5 +1,11 @@
 # Changelog — FOXY OS (`AL-AX3-751S_V1.5`, Allwinner A33)
 
+## `v1.0.5` — Golden Build (2026-12-26)
+- **Native Allwinner A33 TWRP (1024x600 Landscape):** Built & live-verified `twrp_a33_native_foxy.img` (`14.90 MB`, SHA-256 `f8f42f615109fad69666aed03dfc3566859f0c229f7858d62a70e4603ff8008f`) with full `gslX680` touch, stock kernel + 6/6 `.ko` modules (`gslX680`, `sw_device`, `lcd`, `disp`, `sunxi_keyboard`, `nand`), and exact `/dev/block/nand*` fstab map (`/cache` mount verified).
+- **Offline Charging Overhaul (`boot_custom_v5.fex`):** Static double-buffered One UI `/sbin/foxy_charger` (zero blinking/tearing), `disp/attr/lcd=0` true backlight OFF power saving, `foxy_charger_no_sleep` deadlock fix, `foxy_no_deep_sleep`, and permanent `0666` permissions for `lcdbl` & `cpufreq/interactive/*`.
+- **System Updates:** `ro.build.display.id=FOXY OS v1.0.5`, resource-only `SystemUI_foxy_v2_slim.apk` (paired with untouched stock `SystemUI.odex`), SimpleKeyboard `v5.37`, Thermal Control `v1.3.2`, `/system/xbin/foxy_display` (`4755`), rebuilt `sunxi-keyboard.ko` (physical Volume Up/Down fix), and custom FOXY `bootlogo.bmp` / `bat*.bmp` verified inside `boot-resource.fex`.
+- **Image:** `FOXY-OS-FINAL-v1.0.5.img` (`475.48 MB`, `e2fsck -f -n rc=0`, SHA-256 `99116c65db78e1d2d40abd42fc9215f6632db2487161dba2ece286700c92f07a`).
+
 ## `v1.0.1` — Final Golden Build (2026-12-25)
 - Replaced `/system/priv-app/SystemUI/SystemUI.apk` with platform-signed `SystemUI_foxy.apk` (`c8a2e9bc...`) — cleanly removes navbar `[Vol-]` & `[Vol+]` buttons (`[Back] [Home] [Recents]` centered, 0 crashes).
 - Upgraded built-in **FOXY Launcher** to **`v1.0.4`** (built-in 10-wallpaper picker, 100% transparent edge-to-edge bars, blurred App Drawer).
