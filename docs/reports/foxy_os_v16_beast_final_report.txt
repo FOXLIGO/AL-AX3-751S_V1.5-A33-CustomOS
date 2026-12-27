@@ -1,0 +1,51 @@
+FOXY-OS-V16-BEAST-FINAL.img - Golden Master Build Report
+Date: 2026-12-28
+Status: COMPLETE - PHOENIXSUIT_READINESS: PASS (NOT FLASHED)
+
+============================================================
+1. FINAL IMAGE
+============================================================
+Path:         e:\tab work\builds\FOXY-OS-V16-BEAST-FINAL.img
+Size:         498,517,424 bytes (475.42 MB)
+Magic:        IMAGEWTY (PASS)
+SHA256:       00c500c12dee34630f9a66de27277b296fa56a18c5da6628c94cd2a3755c6083
+Build Script: e:\tab work\tools\build_foxy_v16_beast_final.py
+
+============================================================
+2. INPUTS (VERIFIED & UNTOUCHED)
+============================================================
+Base Image:   e:\tab work\builds\FOXY-OS-v1.0.6-RAM552-V3.img
+              Size:   498,517,424 bytes
+              SHA256: 2447464dbf412a7ab4b2dc302cd0bc876f4b9ef200e96d186769ec19cf529531
+
+Boot Image:   e:\tab work\builds\boot_custom_v16_beast.fex
+              Size:   13,713,408 bytes
+              SHA256: e8d595b2a9c8418177608294995c7299008baf0a9b20f6bfa82b351dba414758
+
+System App:   E:\GEMINI APP\perf app\release\ThermalControl-v1.4.0-release.apk
+              Size:   80,375 bytes
+              SHA256: 9e2aaaf51c86bb9bca41285f4b9734493dcc3cdad8d688d38a04c8c8879959f4
+
+============================================================
+3. POST-PACK INTEGRITY CHECKS
+============================================================
+boot.fex:                 13,713,408 B | Vboot.fex=0xF44E9F3C
+                          SHA256=e8d595b2a9c8418177608294995c7299008baf0a9b20f6bfa82b351dba414758 (PASS)
+
+ThermalControl.apk:       80,375 B | /app/ThermalControl/ThermalControl.apk (0644, 0:0)
+                          No stale oat/odex | SELinux: u:object_r:system_file:s0
+                          SHA256=9e2aaaf51c86bb9bca41285f4b9734493dcc3cdad8d688d38a04c8c8879959f4 (PASS)
+
+/vendor/modules/mali.ko:  UNTOUCHED (stock ABI-matched)
+                          SHA256=2ae14d0e565d6e91c7b69a8a9fcd6d8275d9b63406c9ed546f70df257745632c (PASS)
+
+/xbin/foxy_display:       514,336 B | mode 04755 root:root (INTACT - PASS)
+
+u-boot.fex:               786,432 B | UNTOUCHED
+                          SHA256=02d44fbcbe92e475e00b952e225f457aa5a8bcb270878b008ba306b81d0a0725 (PASS)
+
+config.fex/sys_config:    46,404 B / 69,705 B | dram_clk = 552 | UNTOUCHED
+                          SHA256=3be04c3d76ab364477606a332b207831c635485bda01b712e9aef1fa8bf56945 (PASS)
+
+system.fex:               460,128,252 B | sparse (3aff26ed) | e2fsck -f -y RC=0
+                          Vsystem.fex=0xA3A5F0B5 (PASS)

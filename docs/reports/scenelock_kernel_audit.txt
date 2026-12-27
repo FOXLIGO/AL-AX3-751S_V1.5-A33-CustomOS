@@ -1,0 +1,44 @@
+=== 1. BACKUP ===
+total 80
+drwxr-xr-x 1 root root   512 Dec 26 20:23 .
+drwxr-xr-x 1 root root   512 Dec 26 20:23 ..
+-rw-r--r-- 1 root root 80904 Dec 26 20:23 .config
+
+=== 2. FIND SCENELOCK FILES ===
+./include/linux/power/scenelock.h
+./kernel/power/scenelock_data.h
+
+=== 3. GIT ORIGIN & LOG ===
+origin	https://github.com/allwinner-zh/linux-3.4-sunxi.git (fetch)
+origin	https://github.com/allwinner-zh/linux-3.4-sunxi.git (push)
+6964d467 driver:cedar-ve delete non_secure code
+
+=== 4. GREP KEY SYMBOLS ===
+kernel/power/main.c:531:power_attr(scene_lock);
+kernel/power/main.c:557:	&scene_lock_attr.attr,
+kernel/power/power.h:316:ssize_t scene_lock_show(struct kobject *kobj, struct kobj_attribute *attr,
+kernel/power/power.h:318:ssize_t scene_lock_store(struct kobject *kobj, struct kobj_attribute *attr,
+drivers/input/keyboard/sunxi-keyboard.c:97:/* FOXY: CONFIG_SCENELOCK is disabled in FoxyKernel V5.1 */
+drivers/input/keyboard/sunxi-keyboard.c:98:#ifndef CONFIG_SCENELOCK
+drivers/input/keyboard/sunxi-keyboard.c:99:static inline int foxy_check_scene_locked(int s) { return 1; }
+drivers/input/keyboard/sunxi-keyboard.c:100:#define check_scene_locked(s) foxy_check_scene_locked(s)
+drivers/input/keyboard/sunxi-keyboard.c:101:#define enable_wakeup_src(a, b) do {} while (0)
+drivers/input/keyboard/sunxi-keyboard.c:102:#define disable_wakeup_src(a, b) do {} while (0)
+drivers/input/keyboard/sunxi-keyboard.c:284:		if (check_scene_locked(SCENE_TALKING_STANDBY) == 0) {
+drivers/input/keyboard/sunxi-keyboard.c:286:			enable_wakeup_src(CPUS_LRADC_SRC, 0);
+drivers/input/keyboard/sunxi-keyboard.c:320:		if (check_scene_locked(SCENE_TALKING_STANDBY) != 0) {
+drivers/input/keyboard/sunxi-keyboard.c:333:			disable_wakeup_src(CPUS_LRADC_SRC, 0);
+drivers/input/keyboard/sunxi-keyboard.c:362:		if (check_scene_locked(SCENE_TALKING_STANDBY) == 0) {
+drivers/input/keyboard/sunxi-keyboard.c:364:			enable_wakeup_src(CPUS_LRADC_SRC, 0);
+drivers/input/keyboard/sunxi-keyboard.c:397:		if (check_scene_locked(SCENE_TALKING_STANDBY) != 0) {
+drivers/input/keyboard/sunxi-keyboard.c:410:			disable_wakeup_src(CPUS_LRADC_SRC, 0);
+
+=== 5. PM CONFIG DIFF (CURRENT vs STOCK) ===
+  CONFIG_SCENELOCK         | CURRENT: MISSING              | STOCK: CONFIG_SCENELOCK=y
+  CONFIG_SUSPEND           | CURRENT: CONFIG_SUSPEND=y     | STOCK: CONFIG_SUSPEND=y
+  CONFIG_PM                | CURRENT: CONFIG_PM=y          | STOCK: CONFIG_PM=y
+  CONFIG_WAKELOCK          | CURRENT: CONFIG_WAKELOCK=y    | STOCK: CONFIG_WAKELOCK=y
+  CONFIG_HAS_WAKELOCK      | CURRENT: CONFIG_HAS_WAKELOCK=y | STOCK: CONFIG_HAS_WAKELOCK=y
+  CONFIG_EARLYSUSPEND      | CURRENT: CONFIG_EARLYSUSPEND=y | STOCK: CONFIG_EARLYSUSPEND=y
+  CONFIG_SUNXI_ARISC       | CURRENT: CONFIG_SUNXI_ARISC=y | STOCK: CONFIG_SUNXI_ARISC=y
+  CONFIG_AW_AXP            | CURRENT: CONFIG_AW_AXP=y      | STOCK: CONFIG_AW_AXP=y

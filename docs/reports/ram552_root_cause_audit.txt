@@ -1,0 +1,8 @@
+=== 1. FORENSIC AUDIT OF FOXY-OS-v1.0.6-RAM552-FULL.img ===
+  sys_config.fex       size=   69705  matches=[b'dram_clk        = 552']
+  config.fex           size=   46404  matches=['dram_clk = 552']
+  boot0_nand.fex       size=   32768  offset_0x38=552  u32_456=0  u32_552=1
+  boot0_sdcard.fex     size=   32768  offset_0x38=456  u32_456=1  u32_552=0
+  u-boot.fex           size=  786432  u32_456=3  u32_552=0  has_script0_str=False
+  fes1.fex             size=    9120  offset_0x38=456  u32_456=1  u32_552=0
+  boot-resource.fex    size= 7066624  u32_456=7  u32_552=0  has_script0_str=True

@@ -1,5 +1,16 @@
 # Changelog — FOXY OS (`AL-AX3-751S_V1.5`, Allwinner A33)
 
+## `v1.6-beast-final` — Golden Master Triple-Crown Build (2026-12-28)
+- **Golden Master Image:** `FOXY-OS-V16-BEAST-FINAL.img` (`498,517,424 B` / `475.42 MB`, `IMAGEWTY`, `e2fsck -f -y rc=0`, SHA-256 `00c500c12dee34630f9a66de27277b296fa56a18c5da6628c94cd2a3755c6083`).
+- **Permanent Triple-Crown OC (`boot_custom_v16_beast.fex`, SHA-256 `e8d595b2...`):**
+  - **CPU:** `1440 MHz` safe daily boot max (`1536 MHz` unlocked in `sunxi-cpufreq.c` & `sunxi-cpu-budget-cooling.c`; `cooler0` lifted to `1536000`).
+  - **GPU (Mali-400 MP2):** `504 MHz @ 1260 mV` auto-applied late after `sys.boot_completed=1` via stock ABI-matched `mali.ko` writable sysfs (zero binary patch, zero `EGL_BAD_ALLOC`).
+  - **RAM (DDR3):** `552 MHz` (`1.713–1.721 GB/s`, `+14%` over stock `456 MHz`, `scaling_max_freq = 552000` synced).
+  - **PMU:** `900 mA` runtime charging (`pmu_runtime_chgcur = 900`, `battery/ihold = 900000`).
+- **Hardware Deep Sleep FIXED & Permanent:** Full Allwinner A33 (`sun8iw5p1`) `arch/arm/mach-sunxi/pm/` (SRAM `standby.code` / `resume1.code` `0x5AB6138C`) + `CONFIG_SCENELOCK=y`, ABI-safe debloat (`MEDIA_TUNER`, `PPP`, `USB_SERIAL`, `USB_USBNET` disabled).
+- **Beast Performance Tuning (`sbin/a33_roomage.sh`, no Wi-Fi/TCP tweaks):** `[noop]` I/O + `read_ahead_kb = 256`, `swappiness = 100`, `dirty_background_ratio = 5`, `dirty_ratio = 15`, `0.25x` UI animations, `persist.sys.ui.hw = 1`.
+- **Thermal Control App:** Updated `/app/ThermalControl/ThermalControl.apk` to **`v1.4.0`** (`80,375 B`, `0644`, `0:0`, SHA-256 `9e2aaaf5...`, no stale `oat`/`odex`).
+
 ## `v1.0.5` — Golden Build (2026-12-26)
 - **Native Allwinner A33 TWRP (1024x600 Landscape):** Built & live-verified `twrp_a33_native_foxy.img` (`14.90 MB`, SHA-256 `f8f42f615109fad69666aed03dfc3566859f0c229f7858d62a70e4603ff8008f`) with full `gslX680` touch, stock kernel + 6/6 `.ko` modules (`gslX680`, `sw_device`, `lcd`, `disp`, `sunxi_keyboard`, `nand`), and exact `/dev/block/nand*` fstab map (`/cache` mount verified).
 - **Offline Charging Overhaul (`boot_custom_v5.fex`):** Static double-buffered One UI `/sbin/foxy_charger` (zero blinking/tearing), `disp/attr/lcd=0` true backlight OFF power saving, `foxy_charger_no_sleep` deadlock fix, `foxy_no_deep_sleep`, and permanent `0666` permissions for `lcdbl` & `cpufreq/interactive/*`.

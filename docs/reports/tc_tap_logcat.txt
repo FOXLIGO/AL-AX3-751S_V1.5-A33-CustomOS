@@ -1,0 +1,91 @@
+﻿
+E/SayeyeConnector(  432): Communications error: java.io.IOException: No such file or directory
+E/SayeyeConnector(  432): Error in NativeDaemonConnector: java.io.IOException: No such file or 
+directory
+E/memtrack( 3841): Couldn't load memtrack module (No such file or directory)
+E/memtrack( 3862): Couldn't load memtrack module (No such file or directory)
+E/ThermalControl( 3761): Root cmd failed (echo 816000 > 
+/sys/devices/system/cpu/cpufreq/interactive/hispeed_freq && echo 85 > 
+/sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load && echo 30000 > 
+/sys/devices/system/cpu/cpufreq/interactive/timer_rate && echo 20000 > 
+/sys/devices/system/cpu/cpufreq/interactive/min_sample_time): write failed: EPIPE (Broken pipe)
+D/gralloc (  134): ion_alloc from ion_client:20 for 2457600 Bytes uncached buffer by using heap 
+mask 1 successfully, mem_continue_flag is 0
+E/memtrack( 3883): Couldn't load memtrack module (No such file or directory)
+E/SayeyeConnector(  432): Communications error: java.io.IOException: No such file or directory
+E/SayeyeConnector(  432): Error in NativeDaemonConnector: java.io.IOException: No such file or 
+directory
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@80008e91; boundsInParent: Rect(0, 0 - 1002, 41); 
+boundsInScreen: Rect(11, 19 - 1013, -235); packageName: com.a33.thermalcontrol; className: 
+android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; 
+viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: 
+false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; 
+actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - 
+null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@80009252; boundsInParent: Rect(0, 0 - 1002, 55); 
+boundsInScreen: Rect(11, 19 - 1013, -180); packageName: com.a33.thermalcontrol; className: 
+android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; 
+viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: 
+false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; 
+actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - 
+null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@80009613; boundsInParent: Rect(0, 0 - 1002, 45); 
+boundsInScreen: Rect(11, 19 - 1013, -127); packageName: com.a33.thermalcontrol; className: 
+android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; 
+viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: 
+false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; 
+actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - 
+null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@800099d4; boundsInParent: Rect(0, 0 - 73, 17); 
+boundsInScreen: Rect(11, 19 - 84, -102); packageName: com.a33.thermalcontrol; className: 
+android.widget.TextView; text: ONE-TAP PROFILES; error: null; maxTextLength: -1; 
+contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; 
+focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: 
+false; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, 
+AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: 
+ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - 
+null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: 
+ACTION_SET_SELECTION - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@80009d95; boundsInParent: Rect(0, 0 - 1002, 47); 
+boundsInScreen: Rect(11, 19 - 1013, -55); packageName: com.a33.thermalcontrol; className: 
+android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; 
+viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: 
+false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; 
+actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - 
+null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@8000dd66; boundsInParent: Rect(0, 0 - 98, 20); 
+boundsInScreen: Rect(22, 19 - 120, -15); packageName: com.a33.thermalcontrol; className: 
+android.widget.TextView; text: CUSTOM CONTROL PANEL; error: null; maxTextLength: -1; 
+contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; 
+focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: 
+false; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, 
+AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: 
+ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - 
+null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: 
+ACTION_SET_SELECTION - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@8000e127; boundsInParent: Rect(0, 0 - 980, 16); 
+boundsInScreen: Rect(22, 19 - 1002, 0); packageName: com.a33.thermalcontrol; className: 
+android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; 
+viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: 
+false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; 
+actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - 
+null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+I/AccessibilityNodeInfoDumper( 3883): Skipping invisible child: 
+android.view.accessibility.AccessibilityNodeInfo@80012c3b; boundsInParent: Rect(0, 0 - 29, 12); 
+boundsInScreen: Rect(22, 19 - 51, 18); packageName: com.a33.thermalcontrol; className: 
+android.widget.TextView; text: Min; error: null; maxTextLength: -1; contentDescription: null; 
+viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: 
+false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; 
+actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - 
+null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: 
+ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: 
+ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+
+
